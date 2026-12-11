@@ -1,9 +1,9 @@
 package com.serilum.nohostilesaroundcampfire.util;
 
-import com.natamus.collective.data.BlockEntityData;
-import com.natamus.collective.functions.CampfireFunctions;
-import com.natamus.collective.functions.ConfigFunctions;
-import com.natamus.collective.functions.EntityFunctions;
+import com.serilum.collective.data.BlockEntityData;
+import com.serilum.collective.functions.CampfireFunctions;
+import com.serilum.collective.functions.ConfigFunctions;
+import com.serilum.collective.functions.EntityFunctions;
 import com.serilum.nohostilesaroundcampfire.config.ConfigHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;

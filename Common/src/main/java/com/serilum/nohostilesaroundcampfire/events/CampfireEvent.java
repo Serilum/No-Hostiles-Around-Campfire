@@ -1,6 +1,6 @@
 package com.serilum.nohostilesaroundcampfire.events;
 
-import com.natamus.collective.functions.CampfireFunctions;
+import com.serilum.collective.functions.CampfireFunctions;
 import com.serilum.nohostilesaroundcampfire.config.ConfigHandler;
 import com.serilum.nohostilesaroundcampfire.util.Reference;
 import com.serilum.nohostilesaroundcampfire.util.Util;

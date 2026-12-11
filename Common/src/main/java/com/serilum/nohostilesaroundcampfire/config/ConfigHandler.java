@@ -1,6 +1,6 @@
 package com.serilum.nohostilesaroundcampfire.config;
 
-import com.natamus.collective.config.DuskConfig;
+import com.serilum.collective.config.DuskConfig;
 import com.serilum.nohostilesaroundcampfire.util.Reference;
 
 import java.util.Arrays;

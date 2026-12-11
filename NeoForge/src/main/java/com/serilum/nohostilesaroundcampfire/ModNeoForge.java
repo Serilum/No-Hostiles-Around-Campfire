@@ -1,7 +1,7 @@
 package com.serilum.nohostilesaroundcampfire;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.nohostilesaroundcampfire.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.nohostilesaroundcampfire.util.Reference;
 import net.neoforged.bus.api.IEventBus;

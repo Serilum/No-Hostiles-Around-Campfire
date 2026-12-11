@@ -1,8 +1,8 @@
 package com.serilum.nohostilesaroundcampfire;
 
-import com.natamus.collective.data.BlockEntityData;
-import com.natamus.collective.globalcallbacks.CachedBlockEntityCallback;
-import com.natamus.collective.globalcallbacks.CollectiveSpawnCallback;
+import com.serilum.collective.data.BlockEntityData;
+import com.serilum.collective.globalcallbacks.CachedBlockEntityCallback;
+import com.serilum.collective.globalcallbacks.CollectiveSpawnCallback;
 import com.serilum.nohostilesaroundcampfire.config.ConfigHandler;
 import com.serilum.nohostilesaroundcampfire.events.CampfireEvent;
 
