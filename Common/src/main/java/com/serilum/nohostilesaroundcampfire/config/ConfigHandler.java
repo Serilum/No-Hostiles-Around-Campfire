@@ -18,6 +18,7 @@ public class ConfigHandler extends DuskConfig {
 	@Entry public static boolean campfireMustBeLit = true;
 	@Entry public static boolean campfireMustBeSignalling = false;
 	@Entry public static boolean campfireMustHaveSkyAccess = false;
+	@Entry public static boolean campfireMustBePlacedByPlayer = false;
 	@Entry public static boolean enableEffectForNormalCampfires = true;
 	@Entry public static boolean enableEffectForSoulCampfires = true;
 	@Entry(registry = "entity_type", filter = "mobs") public static String entitiesToIgnore = "";
@@ -28,7 +29,7 @@ public class ConfigHandler extends DuskConfig {
 			"The radius around the campfire in blocks where hostile mob spawns will be blocked."
 		));
 		configMetaData.put("burnHostilesAroundWhenPlaced", Arrays.asList(
-			"If enabled, burns all hostile mobs around the campfire within the radius whenever a player places a campfire."
+			"If enabled, burns all hostile mobs around the campfire within the radius whenever a player places or lights a campfire."
 		));
 		configMetaData.put("burnHostilesRadiusModifier", Arrays.asList(
 			"By default set to 0.5. This means that if the radius is 16, the campfire burns prior mobs in a radius of 8."
@@ -47,6 +48,9 @@ public class ConfigHandler extends DuskConfig {
 		));
 		configMetaData.put("campfireMustHaveSkyAccess", Arrays.asList(
 			"When enabled, the campfire only has an effect when nothing above it blocks the sky. This keeps campfires from clearing out caves."
+		));
+		configMetaData.put("campfireMustBePlacedByPlayer", Arrays.asList(
+			"When enabled, only campfires placed or re-lit by a player have an effect, so campfires in structures don't block their own mobs."
 		));
 		configMetaData.put("enableEffectForNormalCampfires", Arrays.asList(
 			"When enabled, the mod will work with normal campfires."

@@ -1,5 +1,6 @@
 package com.serilum.nohostilesaroundcampfire.events;
 
+import com.natamus.collective.features.PlayerPlacedBlocksFeature;
 import com.natamus.collective.functions.CampfireFunctions;
 import com.serilum.nohostilesaroundcampfire.config.ConfigHandler;
 import com.serilum.nohostilesaroundcampfire.util.Reference;
@@ -10,7 +11,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,6 +29,24 @@ public class CampfireEvent {
 	private static final WeakHashMap<Level, HashMap<BlockPos, Long>> burnStartTimes = new WeakHashMap<>();
 
 	public static void onCampfirePlaced(Level level, BlockPos campfirePos) {
+		onCampfireActivated(level, campfirePos, level.getBlockState(campfirePos));
+	}
+
+	public static void onCampfireLighting(Level level, BlockPos campfirePos, Player player) {
+		if (level.isClientSide()) {
+			return;
+		}
+
+		BlockState campfireState = level.getBlockState(campfirePos);
+		if (!CampfireBlock.canLight(campfireState)) {
+			return;
+		}
+
+		PlayerPlacedBlocksFeature.onBlockPlaced(level, campfirePos, player);
+		onCampfireActivated(level, campfirePos, campfireState.setValue(CampfireBlock.LIT, true));
+	}
+
+	public static void onCampfireActivated(Level level, BlockPos campfirePos, BlockState campfireState) {
 		if (level.isClientSide()) {
 			return;
 		}
@@ -34,7 +55,6 @@ public class CampfireEvent {
 			return;
 		}
 
-		BlockState campfireState = level.getBlockState(campfirePos);
 		if (!CampfireFunctions.isCampfire(campfireState)) {
 			return;
 		}
