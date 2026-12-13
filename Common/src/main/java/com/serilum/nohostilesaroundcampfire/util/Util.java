@@ -1,6 +1,7 @@
 package com.serilum.nohostilesaroundcampfire.util;
 
 import com.natamus.collective.data.BlockEntityData;
+import com.natamus.collective.features.PlayerPlacedBlocksFeature;
 import com.natamus.collective.functions.CampfireFunctions;
 import com.natamus.collective.functions.ConfigFunctions;
 import com.natamus.collective.functions.EntityFunctions;
@@ -140,6 +141,11 @@ public class Util {
 		}
 		if (ConfigHandler.campfireMustHaveSkyAccess) {
 			if (!level.canSeeSky(campfirePos)) {
+				return false;
+			}
+		}
+		if (ConfigHandler.campfireMustBePlacedByPlayer) {
+			if (!PlayerPlacedBlocksFeature.isPlacedByPlayer(level, campfirePos)) {
 				return false;
 			}
 		}
