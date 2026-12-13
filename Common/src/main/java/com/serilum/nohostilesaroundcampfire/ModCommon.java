@@ -1,6 +1,8 @@
 package com.serilum.nohostilesaroundcampfire;
 
 import com.serilum.collective.data.BlockEntityData;
+import com.serilum.collective.features.PlayerPlacedBlocksFeature;
+import com.serilum.collective.functions.CampfireFunctions;
 import com.serilum.collective.globalcallbacks.CachedBlockEntityCallback;
 import com.serilum.collective.globalcallbacks.CollectiveSpawnCallback;
 import com.serilum.nohostilesaroundcampfire.config.ConfigHandler;
@@ -15,6 +17,7 @@ public class ModCommon {
 
 	private static void load() {
 		BlockEntityData.addCampfiresToCache();
+		PlayerPlacedBlocksFeature.trackBlocksMatching(CampfireFunctions::isCampfire);
 
 		CachedBlockEntityCallback.BLOCK_ENTITY_REMOVED.register((level, blockEntity, blockEntityType) -> {
 			CampfireEvent.onCampfireRemoved(level, blockEntity, blockEntityType);
