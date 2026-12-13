@@ -25,12 +25,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.WeakHashMap;
 
 public class Util {
 	private static final List<String> hostileSpecialEntities = new ArrayList<String>(Arrays.asList("FoxHound"));
 	private static final List<String> hostileSpecialResourceLocations = new ArrayList<String>(Arrays.asList("lycanitesmobs"));
 	private static final List<MobSpawnType> preventableSpawnReasons = new ArrayList<>(Arrays.asList(MobSpawnType.NATURAL, MobSpawnType.CHUNK_GENERATION, MobSpawnType.SPAWNER, MobSpawnType.TRIAL_SPAWNER, MobSpawnType.PATROL, MobSpawnType.EVENT, MobSpawnType.REINFORCEMENT, MobSpawnType.STRUCTURE));
 	private static final HashMap<String, HashMap<EntityType<?>, Boolean>> entityListResults = new HashMap<>();
+	private static final WeakHashMap<Level, HashMap<BlockPos, Boolean>> insideStructureResults = new WeakHashMap<>();
 
 	public static boolean entityIsHostile(Entity entity) {
 		EntityType<?> entityType = entity.getType();
@@ -145,13 +147,41 @@ public class Util {
 				return false;
 			}
 		}
-		if (ConfigHandler.campfireMustBePlacedByPlayer) {
-			if (!PlayerPlacedBlocksFeature.isPlacedByPlayer(level, campfirePos)) {
+		if (!ConfigHandler.campfiresInStructuresBlockSpawns) {
+			if (isStructureCampfire(level, campfirePos)) {
 				return false;
 			}
 		}
 
 		return true;
+	}
+
+	public static boolean isStructureCampfire(Level level, BlockPos campfirePos) {
+		if (!isInsideStructure(level, campfirePos)) {
+			return false;
+		}
+
+		return !PlayerPlacedBlocksFeature.isPlacedByPlayer(level, campfirePos);
+	}
+
+	public static boolean isInsideStructure(Level level, BlockPos pos) {
+		if (!(level instanceof ServerLevel serverLevel)) {
+			return false;
+		}
+
+		HashMap<BlockPos, Boolean> levelResults = insideStructureResults.get(level);
+		if (levelResults == null) {
+			levelResults = new HashMap<>();
+			insideStructureResults.put(level, levelResults);
+		}
+
+		Boolean isInside = levelResults.get(pos);
+		if (isInside == null) {
+			isInside = serverLevel.structureManager().getStructureWithPieceAt(pos, structure -> true).isValid();
+			levelResults.put(pos.immutable(), isInside);
+		}
+
+		return isInside;
 	}
 
 	public static boolean isNearActiveCampfire(ServerLevel level, BlockPos pos) {
