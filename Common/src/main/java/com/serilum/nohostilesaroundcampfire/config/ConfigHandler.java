@@ -18,7 +18,7 @@ public class ConfigHandler extends DuskConfig {
 	@Entry public static boolean campfireMustBeLit = true;
 	@Entry public static boolean campfireMustBeSignalling = false;
 	@Entry public static boolean campfireMustHaveSkyAccess = false;
-	@Entry public static boolean campfireMustBePlacedByPlayer = false;
+	@Entry public static boolean campfiresInStructuresBlockSpawns = false;
 	@Entry public static boolean enableEffectForNormalCampfires = true;
 	@Entry public static boolean enableEffectForSoulCampfires = true;
 	@Entry(registry = "entity_type", filter = "mobs") public static String entitiesToIgnore = "";
@@ -49,8 +49,8 @@ public class ConfigHandler extends DuskConfig {
 		configMetaData.put("campfireMustHaveSkyAccess", Arrays.asList(
 			"When enabled, the campfire only has an effect when nothing above it blocks the sky. This keeps campfires from clearing out caves."
 		));
-		configMetaData.put("campfireMustBePlacedByPlayer", Arrays.asList(
-			"When enabled, only campfires placed or re-lit by a player have an effect, so campfires in structures don't block their own mobs."
+		configMetaData.put("campfiresInStructuresBlockSpawns", Arrays.asList(
+			"When enabled, campfires that came with a structure, like a village or outpost, block spawns too. Campfires placed or lit by a player always do."
 		));
 		configMetaData.put("enableEffectForNormalCampfires", Arrays.asList(
 			"When enabled, the mod will work with normal campfires."
