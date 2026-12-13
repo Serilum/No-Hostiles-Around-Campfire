@@ -17,19 +17,23 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.Structure;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.WeakHashMap;
 
 public class Util {
 	private static final List<String> hostileSpecialEntities = new ArrayList<String>(Arrays.asList("FoxHound"));
 	private static final List<String> hostileSpecialResourceLocations = new ArrayList<String>(Arrays.asList("lycanitesmobs"));
 	private static final List<MobSpawnType> preventableSpawnReasons = new ArrayList<>(Arrays.asList(MobSpawnType.NATURAL, MobSpawnType.CHUNK_GENERATION, MobSpawnType.SPAWNER, MobSpawnType.PATROL, MobSpawnType.EVENT, MobSpawnType.REINFORCEMENT, MobSpawnType.STRUCTURE));
 	private static final HashMap<String, HashMap<EntityType<?>, Boolean>> entityListResults = new HashMap<>();
+	private static final WeakHashMap<Level, HashMap<BlockPos, Boolean>> insideStructureResults = new WeakHashMap<>();
 
 	public static boolean entityIsHostile(Entity entity) {
 		EntityType<?> entityType = entity.getType();
@@ -144,13 +148,53 @@ public class Util {
 				return false;
 			}
 		}
-		if (ConfigHandler.campfireMustBePlacedByPlayer) {
-			if (!PlayerPlacedBlocksFeature.isPlacedByPlayer(level, campfirePos)) {
+		if (!ConfigHandler.campfiresInStructuresBlockSpawns) {
+			if (isStructureCampfire(level, campfirePos)) {
 				return false;
 			}
 		}
 
 		return true;
+	}
+
+	public static boolean isStructureCampfire(Level level, BlockPos campfirePos) {
+		if (!isInsideStructure(level, campfirePos)) {
+			return false;
+		}
+
+		return !PlayerPlacedBlocksFeature.isPlacedByPlayer(level, campfirePos);
+	}
+
+	public static boolean isInsideStructure(Level level, BlockPos pos) {
+		if (!(level instanceof ServerLevel serverLevel)) {
+			return false;
+		}
+
+		HashMap<BlockPos, Boolean> levelResults = insideStructureResults.get(level);
+		if (levelResults == null) {
+			levelResults = new HashMap<>();
+			insideStructureResults.put(level, levelResults);
+		}
+
+		Boolean isInside = levelResults.get(pos);
+		if (isInside == null) {
+			isInside = hasStructurePieceAt(serverLevel, pos);
+			levelResults.put(pos.immutable(), isInside);
+		}
+
+		return isInside;
+	}
+
+	private static boolean hasStructurePieceAt(ServerLevel serverLevel, BlockPos pos) {
+		StructureManager structureManager = serverLevel.structureManager();
+
+		for (Structure structure : structureManager.getAllStructuresAt(pos).keySet()) {
+			if (structureManager.getStructureWithPieceAt(pos, structure).isValid()) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	public static boolean isNearActiveCampfire(ServerLevel level, BlockPos pos) {
