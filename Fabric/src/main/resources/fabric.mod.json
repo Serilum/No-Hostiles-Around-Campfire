@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "nohostilesaroundcampfire",
-  "version": "8.3",
+  "version": "8.4",
 
   "name": "No Hostiles Around Campfire",
   "description": "Prevent hostile mobs from spawning around the campfire and burn existing mobs when placing a campfire down. With a configurable radius.",
@@ -24,7 +24,7 @@
     "fabric": "*",
     "minecraft": ">=1.21",
     "java": ">=21",
-    "collective": ">=8.97"
+    "collective": ">=9.1"
   },
 
   "custom": {

@@ -141,7 +141,7 @@ public class CampfireEvent {
 			}
 		}
 
-		if (!Util.isNearActiveCampfire(level, mob.blockPosition())) {
+		if (!Util.isNearActiveCampfire(level, mob)) {
 			return true;
 		}
 
