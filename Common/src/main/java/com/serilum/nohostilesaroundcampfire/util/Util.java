@@ -2,6 +2,7 @@ package com.serilum.nohostilesaroundcampfire.util;
 
 import com.natamus.collective.data.BlockEntityData;
 import com.natamus.collective.features.PlayerPlacedBlocksFeature;
+import com.natamus.collective.functions.BlockPosFunctions;
 import com.natamus.collective.functions.CampfireFunctions;
 import com.natamus.collective.functions.ConfigFunctions;
 import com.natamus.collective.functions.EntityFunctions;
@@ -197,6 +198,21 @@ public class Util {
 		return false;
 	}
 
+	public static boolean isNearActiveCampfire(ServerLevel level, Entity entity) {
+		for (BlockEntity campfireBlockEntity : BlockEntityData.getCachedCampfires(level)) {
+			BlockPos campfirePos = campfireBlockEntity.getBlockPos();
+			if (!BlockPosFunctions.withinDistance(entity, campfirePos, ConfigHandler.preventHostilesRadius)) {
+				continue;
+			}
+
+			if (isActiveCampfire(level, campfirePos, campfireBlockEntity.getBlockState())) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	public static boolean isNearActiveCampfire(ServerLevel level, BlockPos pos) {
 		for (BlockEntity campfireBlockEntity : BlockEntityData.getCachedCampfires(level)) {
 			BlockPos campfirePos = campfireBlockEntity.getBlockPos();
@@ -208,6 +224,7 @@ public class Util {
 				return true;
 			}
 		}
+
 		return false;
 	}
 }
